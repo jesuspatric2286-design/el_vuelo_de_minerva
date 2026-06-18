@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Vuelo de Minerva - Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para los Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Colores personalizados basados en la imagen */
+        .bg-uag-maroon { background-color: #7A1C2E; }
+        .text-uag-maroon { color: #7A1C2E; }
+        .border-uag-maroon { border-color: #7A1C2E; }
+        .bg-uag-gold { background-color: #B8860B; }
+        .text-uag-gold { color: #B8860B; }
+        .bg-uag-light-gold { background-color: #F9F1DC; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <div class="flex min-h-screen">
+        
+        <!-- SIDEBAR (Barra Lateral Izquierda) -->
+        <aside class="w-64 bg-uag-maroon text-white flex flex-col justify-between p-4 hidden md:flex">
+            <div>
+                <!-- Logo / Encabezado del Sidebar -->
+                <div class="p-2 mb-6 text-center border-b border-red-900">
+                    <h2 class="text-2xl font-bold tracking-wider">UAG</h2>
+                    <p class="text-xs text-gray-300">Powered by ASU</p>
+                </div>
+                <!-- Menú de Navegación -->
+                <nav class="space-y-1">
+                    <a href="#" class="flex items-center space-x-3 bg-red-900 bg-opacity-50 px-4 py-2.5 rounded-lg font-semibold"><i class="fas fa-home w-5"></i> <span>Inicio</span></a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg hover:bg-red-900 hover:bg-opacity-30 transition"><i class="fas fa-chart-pie w-5"></i> <span>Dashboard</span></a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg hover:bg-red-900 hover:bg-opacity-30 transition justify-between">
+                        <div class="flex items-center space-x-3"><i class="fas fa-book w-5"></i> <span>Módulos</span></div>
+                        <i class="fas fa-chevron-down text-xs"></i>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg hover:bg-red-900 hover:bg-opacity-30 transition"><i class="fas fa-chart-line w-5"></i> <span>Mi Progreso</span></a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg hover:bg-red-900 hover:bg-opacity-30 transition"><i class="fas fa-history w-5"></i> <span>Historial</span></a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg hover:bg-red-900 hover:bg-opacity-30 transition"><i class="fas fa-file-alt w-5"></i> <span>Recursos</span></a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg hover:bg-red-900 hover:bg-opacity-30 transition"><i class="fas fa-comment-alt w-5"></i> <span>Mensajes</span></a>
+                    <a href="#" class="flex items-center space-x-3 px-4 py-2.5 rounded-lg hover:bg-red-900 hover:bg-opacity-30 transition"><i class="fas fa-users w-5"></i> <span>Foro Académico</span></a>
+                </nav>
+            </div>
+            
+            <!-- Parte inferior del Sidebar -->
+            <div class="space-y-1 border-t border-red-900 pt-4 text-sm">
+                <a href="#" class="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-red-900 hover:bg-opacity-30 transition"><i class="fas fa-cog w-5"></i> <span>Configuración</span></a>
+                <a href="#" class="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-red-900 hover:bg-opacity-30 transition"><i class="fas fa-question-circle w-5"></i> <span>Ayuda</span></a>
+                <a href="#" class="flex items-center space-x-3 px-4 py-2 rounded-lg hover:bg-red-900 hover:bg-opacity-30 transition"><i class="fas fa-info-circle w-5"></i> <span>Acerca de</span></a>
+                <a href="#" class="flex items-center space-x-3 px-4 py-2 rounded-lg text-red-300 hover:bg-red-900 hover:bg-opacity-30 transition"><i class="fas fa-sign-out-alt w-5"></i> <span>Cerrar sesión</span></a>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="flex-1 p-6 overflow-y-auto max-w-7xl mx-auto w-full">
+            
+            <!-- ENCABEZADO SUPERIOR -->
+            <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center bg-white p-4 rounded-xl shadow-sm mb-6 border-l-4 border-uag-maroon">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-uag-light-gold rounded-full text-uag-gold text-2xl">
+                        <i class="fas fa-owl"></i> <!-- Representando al búho -->
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-serif font-bold text-uag-maroon">EL VUELO DE MINERVA</h1>
+                        <p class="text-sm italic text-uag-gold">"El búho de Minerva inicia su vuelo al atardecer"</p>
+                        <p class="text-xs text-gray-500 mt-1">Sistema Inteligente para el Desarrollo del Pensamiento Crítico</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 mt-4 lg:mt-0 bg-gray-100 p-2 rounded-lg">
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500">Estudiante</p>
+                        <p class="text-sm font-bold text-uag-maroon">Pensador Crítico - Nivel 3</p>
+                        <p class="text-xs italic text-gray-400">Autor: Mtro. Jesús Patric Chablé Olán</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-uag-maroon text-white flex items-center justify-center font-bold">
+                        E
+                    </div>
+                </div>
+            </header>
+
+            <!-- BIENVENIDA Y PUNTAJE -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                <div class="lg:col-span-2 bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                    <h2 class="text-xl font-bold text-uag-maroon mb-2">¡Bienvenido a El Vuelo de Minerva!</h2>
+                    <p class="text-sm text-gray-600 leading-relaxed">Tu espacio para desarrollar pensamiento crítico, argumentación, reflexión filosófica y ética profesional con el apoyo de la inteligencia artificial.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold text-gray-400 uppercase">Nivel Actual</p>
+                        <h3 class="text-lg font-bold text-uag-maroon">Pensador Crítico</h3>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-3xl font-black text-uag-maroon">780</span>
+                        <p class="text-xs text-gray-500">Puntos acumulados</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CUADRICULA PRINCIPAL: Métricas e Historial -->
+            <div class="grid grid-cols-1 xl:grid-cols-4 gap-6 mb-6">
+                
+                <!-- SECCIÓN DE PROGRESOS (3 Columnas en pantallas grandes) -->
+                <div class="xl:col-span-3 space-y-6">
+                    
+                    <!-- Tarjetas de Competencias Circulares -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <!-- Pensamiento Crítico -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm text-center border border-gray-100">
+                            <p class="text-xs font-bold text-gray-500 mb-2"><i class="fas fa-brain text-uag-maroon mr-1"></i> P. Crítico</p>
+                            <div class="relative flex items-center justify-center my-2">
+                                <span class="text-xl font-bold text-uag-maroon">82%</span>
+                            </div>
+                            <span class="text-xs px-2 py-0.5 bg-red-100 text-uag-maroon rounded-full font-medium">Avanzado</span>
+                        </div>
+                        <!-- Argumentación -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm text-center border border-gray-100">
+                            <p class="text-xs font-bold text-gray-500 mb-2"><i class="fas fa-balance-scale text-uag-gold mr-1"></i> Argumentación</p>
+                            <div class="relative flex items-center justify-center my-2">
+                                <span class="text-xl font-bold text-uag-gold">75%</span>
+                            </div>
+                            <span class="text-xs px-2 py-0.5 bg-yellow-100 text-uag-gold rounded-full font-medium">Competente</span>
+                        </div>
+                        <!-- Ética Profesional -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm text-center border border-gray-100">
+                            <p class="text-xs font-bold text-gray-500 mb-2"><i class="fas fa-handshake text-uag-maroon mr-1"></i> Ética Prof.</p>
+                            <div class="relative flex items-center justify-center my-2">
+                                <span class="text-xl font-bold text-uag-maroon">88%</span>
+                            </div>
+                            <span class="text-xs px-2 py-0.5 bg-red-100 text-uag-maroon rounded-full font-medium">Avanzado</span>
+                        </div>
+                        <!-- Filosofía y Ciencia -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm text-center border border-gray-100">
+                            <p class="text-xs font-bold text-gray-500 mb-2"><i class="fas fa-atom text-uag-gold mr-1"></i> Filo. y Ciencia</p>
+                            <div class="relative flex items-center justify-center my-2">
+                                <span class="text-xl font-bold text-uag-gold">70%</span>
+                            </div>
+                            <span class="text-xs px-2 py-0.5 bg-yellow-100 text-uag-gold rounded-full font-medium">Competente</span>
+                        </div>
+                    </div>
+
+                    <!-- MÓDULOS PRINCIPALES -->
+                    <div>
+                        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Módulos Principales</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- Modulo 1 -->
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <span class="w-7 h-7 rounded-full bg-uag-maroon text-white flex items-center justify-center text-xs font-bold">1</span>
+                                        <i class="fas fa-sitemap text-uag-maroon text-lg"></i>
+                                    </div>
+                                    <h4 class="font-bold text-sm mb-1 text-gray-900">Lógica y Argumentación</h4>
+                                    <p class="text-xs text-gray-500 mb-4">Analiza argumentos, identifica falacias y mejora tu razonamiento lógico.</p>
+                                </div>
+                                <button class="w-full bg-uag-maroon text-white text-xs py-2 rounded-lg font-medium hover:bg-opacity-90 transition">Explorar módulo</button>
+                            </div>
+                            <!-- Modulo 2 -->
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <span class="w-7 h-7 rounded-full bg-uag-gold text-white flex items-center justify-center text-xs font-bold">2</span>
+                                        <i class="fas fa-microscope text-uag-gold text-lg"></i>
+                                    </div>
+                                    <h4 class="font-bold text-sm mb-1 text-gray-900">Filosofía de la Ciencia</h4>
+                                    <p class="text-xs text-gray-500 mb-4">Evalúa evidencia, método científico y distingue entre ciencia y pseudociencia.</p>
+                                </div>
+                                <button class="w-full bg-uag-gold text-white text-xs py-2 rounded-lg font-medium hover:bg-opacity-90 transition">Explorar módulo</button>
+                            </div>
+                            <!-- Modulo 3 -->
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <span class="w-7 h-7 rounded-full bg-uag-maroon text-white flex items-center justify-center text-xs font-bold">3</span>
+                                        <i class="fas fa-user-astronaut text-uag-maroon text-lg"></i>
+                                    </div>
+                                    <h4 class="font-bold text-sm mb-1 text-gray-900">Antropología Filosófica</h4>
+                                    <p class="text-xs text-gray-500 mb-4">Dialoga sobre la naturaleza humana, la libertad, la conciencia y la dignidad.</p>
+                                </div>
+                                <button class="w-full bg-uag-maroon text-white text-xs py-2 rounded-lg font-medium hover:bg-opacity-90 transition">Explorar módulo</button>
+                            </div>
+                            <!-- Modulo 4 -->
+                            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <span class="w-7 h-7 rounded-full bg-uag-gold text-white flex items-center justify-center text-xs font-bold">4</span>
+                                        <i class="fas fa-scale-balanced text-uag-gold text-lg"></i>
+                                    </div>
+                                    <h4 class="font-bold text-sm mb-1 text-gray-900">Ética Profesional</h4>
+                                    <p class="text-xs text-gray-500 mb-4">Reflexiona sobre dilemas éticos reales y toma decisiones responsables.</p>
+                                </div>
+                                <button class="w-full bg-uag-gold text-white text-xs py-2 rounded-lg font-medium hover:bg-opacity-90 transition">Explorar módulo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EVOLUCIÓN DE COMPETENCIAS (Gráfico Simulado) -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Evolución de Competencias</h3>
+                        <div class="h-32 flex items-end justify-between space-x-2 pt-4 border-b border-gray-200 relative">
+                            <!-- Barras simulando tendencias de las semanas -->
+                            <div class="w-full bg-gray-100 h-12 rounded-t relative"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-gray-400">Sem 1</span></div>
+                            <div class="w-full bg-gray-100 h-16 rounded-t relative"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-gray-400">Sem 2</span></div>
+                            <div class="w-full bg-gray-100 h-20 rounded-t relative"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-gray-400">Sem 3</span></div>
+                            <div class="w-full bg-gray-100 h-24 rounded-t relative"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-gray-400">Sem 4</span></div>
+                            <div class="w-full bg-gray-100 h-28 rounded-t relative"><span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-gray-400">Sem 5</span></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA DERECHA: Actividad y Logros -->
+                <div class="space-y-6">
+                    
+                    <!-- Actividad Reciente -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Actividad Reciente</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Argumento evaluado</p>
+                                        <p class="text-gray-400 text-[10px]">Hace 2 horas</p>
+                                    </div>
+                                </div>
+                                <span class="text-green-600 font-bold">+120 pts</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Caso de ciencia completado</p>
+                                        <p class="text-gray-400 text-[10px]">Hace 1 día</p>
+                                    </div>
+                                </div>
+                                <span class="text-green-600 font-bold">+100 pts</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Diálogo socrático resuelto</p>
+                                        <p class="text-gray-400 text-[10px]">Hace 2 días</p>
+                                    </div>
+                                </div>
+                                <span class="text-green-600 font-bold">+80 pts</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Logros Recientes -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Logros Recientes</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3 p-2 bg-gray-50 rounded-lg text-xs">
+                                <i class="fas fa-medal text-uag-gold text-lg"></i>
+                                <div>
+                                    <p class="font-bold text-gray-800">Pensador Persistente</p>
+                                    <p class="text-gray-500 text-[10px]">Completa 5 actividades</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 p-2 bg-gray-50 rounded-lg text-xs">
+                                <i class="fas fa-shield-alt text-uag-maroon text-lg"></i>
+                                <div>
+                                    <p class="font-bold text-gray-800">Argumentador Crítico</p>
+                                    <p class="text-gray-500 text-[10px]">Detecta 10 falacias</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="w-full mt-4 text-center text-xs text-uag-maroon font-semibold hover:underline">Ver todos los logros</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="text-center text-[11px] text-gray-400 mt-8 border-t border-gray-200 pt-4">
+                El Vuelo de Minerva – Powered by Arizona State University® | Versión MVP 1.0
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
